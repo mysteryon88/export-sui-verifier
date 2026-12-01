@@ -99,7 +99,7 @@ cd ../../..
 cargo run -- \
   --vk examples/sp1-sui/simple-sum/artifacts/sp1_groth16_vk.bin \
   --proof examples/sp1-sui/simple-sum/artifacts/simple_sum_proof.bin \
-  --out examples/generated/sp1_sui_simple_sum \
+  --out .tmp/generated/sp1_sui_simple_sum \
   --force \
   --run-sui-test
 ```

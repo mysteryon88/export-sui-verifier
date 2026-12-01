@@ -71,7 +71,7 @@ cd ../../..
 cargo run -- \
   --vk examples/sp1-sui/fibonacci/artifacts/sp1_groth16_vk.bin \
   --proof examples/sp1-sui/fibonacci/artifacts/fibonacci_sp1_6_proof.bin \
-  --out examples/generated/sp1_sui_fibonacci_sp1_6 \
+  --out .tmp/generated/sp1_sui_fibonacci_sp1_6 \
   --force \
   --run-sui-test
 ```

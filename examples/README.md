@@ -30,8 +30,8 @@ cd ./examples/MulCircuit
 cargo run
 cd ../..
 
-go run ./examples/gnark-native/cubic
-go run ./examples/gnark-native/mimc
+GOWORK=off go -C examples/gnark-native run ./cubic
+GOWORK=off go -C examples/gnark-native run ./mimc
 
 # Optional and memory-heavy: regenerate the local SP1 6.x simple-sum proof.
 # On WSL, prefer a higher memory limit and fewer processors, for example
@@ -57,37 +57,37 @@ cd ../../..
 These commands regenerate the proof-based Sui Move packages under `examples/generated`. They also run local Rust Groth16 verification before writing the Move package.
 
 ```sh
-cargo run -- --bundle examples/ark-mimc/artifacts/bn254/groth16_artifacts.json --out examples/generated/ark_mimc_bn254_arkworks --force
+cargo run -- --bundle examples/ark-mimc/artifacts/bn254/groth16_artifacts.json --out .tmp/generated/ark_mimc_bn254_arkworks --force
 
-cargo run -- --bundle examples/ark-mimc/artifacts/bls12_381/groth16_artifacts.json --out examples/generated/ark_mimc_bls12381_arkworks --force
+cargo run -- --bundle examples/ark-mimc/artifacts/bls12_381/groth16_artifacts.json --out .tmp/generated/ark_mimc_bls12381_arkworks --force
 
-cargo run -- --vk examples/ark-mimc/artifacts/bn254/verification_key.json --proof examples/ark-mimc/artifacts/bn254/proof.json --out examples/generated/ark_mimc_bn254_snarkjs --force
+cargo run -- --vk examples/ark-mimc/artifacts/bn254/verification_key.json --proof examples/ark-mimc/artifacts/bn254/proof.json --out .tmp/generated/ark_mimc_bn254_snarkjs --force
 
-cargo run -- --vk examples/ark-mimc/artifacts/bls12_381/verification_key.json --proof examples/ark-mimc/artifacts/bls12_381/proof.json --out examples/generated/ark_mimc_bls12381_snarkjs --force
+cargo run -- --vk examples/ark-mimc/artifacts/bls12_381/verification_key.json --proof examples/ark-mimc/artifacts/bls12_381/proof.json --out .tmp/generated/ark_mimc_bls12381_snarkjs --force
 
-cargo run -- --vk examples/MulCircuit/artifacts/bls12_381/verification_key.json --proof examples/MulCircuit/artifacts/bls12_381/proof.json --public examples/MulCircuit/artifacts/bls12_381/public.json --out examples/generated/mul_circuit_bls12381_snarkjs --force
+cargo run -- --vk examples/MulCircuit/artifacts/bls12_381/verification_key.json --proof examples/MulCircuit/artifacts/bls12_381/proof.json --public examples/MulCircuit/artifacts/bls12_381/public.json --out .tmp/generated/mul_circuit_bls12381_snarkjs --force
 
-cargo run -- --vk examples/gnark-native/cubic/artifacts/bn254/verification_key_gnark.json --proof examples/gnark-native/cubic/artifacts/bn254/proof_gnark.json --public examples/gnark-native/cubic/artifacts/bn254/public.json --out examples/generated/gnark_cubic_bn254_json --force
+cargo run -- --vk examples/gnark-native/cubic/artifacts/bn254/verification_key_gnark.json --proof examples/gnark-native/cubic/artifacts/bn254/proof_gnark.json --public examples/gnark-native/cubic/artifacts/bn254/public.json --out .tmp/generated/gnark_cubic_bn254_json --force
 
-cargo run -- --vk examples/gnark-native/cubic/artifacts/bls12381/verification_key_gnark.json --proof examples/gnark-native/cubic/artifacts/bls12381/proof_gnark.json --public examples/gnark-native/cubic/artifacts/bls12381/public.json --out examples/generated/gnark_cubic_bls12381_json --force
+cargo run -- --vk examples/gnark-native/cubic/artifacts/bls12381/verification_key_gnark.json --proof examples/gnark-native/cubic/artifacts/bls12381/proof_gnark.json --public examples/gnark-native/cubic/artifacts/bls12381/public.json --out .tmp/generated/gnark_cubic_bls12381_json --force
 
-cargo run -- --vk examples/gnark-native/cubic/artifacts/bn254/verification_key.bin --proof examples/gnark-native/cubic/artifacts/bn254/proof.bin --public examples/gnark-native/cubic/artifacts/bn254/public.json --out examples/generated/gnark_cubic_bn254_bin --force
+cargo run -- --vk examples/gnark-native/cubic/artifacts/bn254/verification_key.bin --proof examples/gnark-native/cubic/artifacts/bn254/proof.bin --public examples/gnark-native/cubic/artifacts/bn254/public.json --out .tmp/generated/gnark_cubic_bn254_bin --force
 
-cargo run -- --vk examples/gnark-native/cubic/artifacts/bls12381/verification_key.bin --proof examples/gnark-native/cubic/artifacts/bls12381/proof.bin --public examples/gnark-native/cubic/artifacts/bls12381/public.json --out examples/generated/gnark_cubic_bls12381_bin --force
+cargo run -- --vk examples/gnark-native/cubic/artifacts/bls12381/verification_key.bin --proof examples/gnark-native/cubic/artifacts/bls12381/proof.bin --public examples/gnark-native/cubic/artifacts/bls12381/public.json --out .tmp/generated/gnark_cubic_bls12381_bin --force
 
-cargo run -- --vk examples/gnark-native/mimc/artifacts/bn254/verification_key_gnark.json --proof examples/gnark-native/mimc/artifacts/bn254/proof_gnark.json --public examples/gnark-native/mimc/artifacts/bn254/public.json --out examples/generated/gnark_mimc_bn254_json --force
+cargo run -- --vk examples/gnark-native/mimc/artifacts/bn254/verification_key_gnark.json --proof examples/gnark-native/mimc/artifacts/bn254/proof_gnark.json --public examples/gnark-native/mimc/artifacts/bn254/public.json --out .tmp/generated/gnark_mimc_bn254_json --force
 
-cargo run -- --vk examples/gnark-native/mimc/artifacts/bls12381/verification_key_gnark.json --proof examples/gnark-native/mimc/artifacts/bls12381/proof_gnark.json --public examples/gnark-native/mimc/artifacts/bls12381/public.json --out examples/generated/gnark_mimc_bls12381_json --force
+cargo run -- --vk examples/gnark-native/mimc/artifacts/bls12381/verification_key_gnark.json --proof examples/gnark-native/mimc/artifacts/bls12381/proof_gnark.json --public examples/gnark-native/mimc/artifacts/bls12381/public.json --out .tmp/generated/gnark_mimc_bls12381_json --force
 
-cargo run -- --vk examples/gnark-native/mimc/artifacts/bn254/verification_key.bin --proof examples/gnark-native/mimc/artifacts/bn254/proof.bin --public examples/gnark-native/mimc/artifacts/bn254/public.json --out examples/generated/gnark_mimc_bn254_bin --force
+cargo run -- --vk examples/gnark-native/mimc/artifacts/bn254/verification_key.bin --proof examples/gnark-native/mimc/artifacts/bn254/proof.bin --public examples/gnark-native/mimc/artifacts/bn254/public.json --out .tmp/generated/gnark_mimc_bn254_bin --force
 
-cargo run -- --vk examples/gnark-native/mimc/artifacts/bls12381/verification_key.bin --proof examples/gnark-native/mimc/artifacts/bls12381/proof.bin --public examples/gnark-native/mimc/artifacts/bls12381/public.json --out examples/generated/gnark_mimc_bls12381_bin --force
+cargo run -- --vk examples/gnark-native/mimc/artifacts/bls12381/verification_key.bin --proof examples/gnark-native/mimc/artifacts/bls12381/proof.bin --public examples/gnark-native/mimc/artifacts/bls12381/public.json --out .tmp/generated/gnark_mimc_bls12381_bin --force
 
-cargo run -- --vk examples/sp1-sui/fibonacci/artifacts/groth16_vk_v5.bin --proof examples/sp1-sui/fibonacci/artifacts/fibonacci_proof.bin --out examples/generated/sp1_sui_fibonacci --force
+cargo run -- --vk examples/sp1-sui/fibonacci/artifacts/groth16_vk_v5.bin --proof examples/sp1-sui/fibonacci/artifacts/fibonacci_proof.bin --out .tmp/generated/sp1_sui_fibonacci --force
 
-cargo run -- --vk examples/sp1-sui/fibonacci/artifacts/sp1_groth16_vk.bin --proof examples/sp1-sui/fibonacci/artifacts/fibonacci_sp1_6_proof.bin --out examples/generated/sp1_sui_fibonacci_sp1_6 --force
+cargo run -- --vk examples/sp1-sui/fibonacci/artifacts/sp1_groth16_vk.bin --proof examples/sp1-sui/fibonacci/artifacts/fibonacci_sp1_6_proof.bin --out .tmp/generated/sp1_sui_fibonacci_sp1_6 --force
 
-cargo run -- --vk examples/sp1-sui/simple-sum/artifacts/sp1_groth16_vk.bin --proof examples/sp1-sui/simple-sum/artifacts/simple_sum_proof.bin --out examples/generated/sp1_sui_simple_sum --force
+cargo run -- --vk examples/sp1-sui/simple-sum/artifacts/sp1_groth16_vk.bin --proof examples/sp1-sui/simple-sum/artifacts/simple_sum_proof.bin --out .tmp/generated/sp1_sui_simple_sum --force
 ```
 
 Add `--run-sui-test` to any command above to run `sui move test` inside the generated package immediately after generation.
@@ -97,22 +97,22 @@ Add `--run-sui-test` to any command above to run `sui move test` inside the gene
 Run these after generation to verify the generated Move packages on Sui.
 
 ```sh
-(cd examples/generated/ark_mimc_bn254_arkworks && sui move test)
-(cd examples/generated/ark_mimc_bls12381_arkworks && sui move test)
-(cd examples/generated/ark_mimc_bn254_snarkjs && sui move test)
-(cd examples/generated/ark_mimc_bls12381_snarkjs && sui move test)
-(cd examples/generated/mul_circuit_bls12381_snarkjs && sui move test)
-(cd examples/generated/gnark_cubic_bn254_json && sui move test)
-(cd examples/generated/gnark_cubic_bls12381_json && sui move test)
-(cd examples/generated/gnark_cubic_bn254_bin && sui move test)
-(cd examples/generated/gnark_cubic_bls12381_bin && sui move test)
-(cd examples/generated/gnark_mimc_bn254_json && sui move test)
-(cd examples/generated/gnark_mimc_bls12381_json && sui move test)
-(cd examples/generated/gnark_mimc_bn254_bin && sui move test)
-(cd examples/generated/gnark_mimc_bls12381_bin && sui move test)
-(cd examples/generated/sp1_sui_fibonacci && sui move test)
-(cd examples/generated/sp1_sui_fibonacci_sp1_6 && sui move test)
-(cd examples/generated/sp1_sui_simple_sum && sui move test)
+(cd .tmp/generated/ark_mimc_bn254_arkworks && sui move test)
+(cd .tmp/generated/ark_mimc_bls12381_arkworks && sui move test)
+(cd .tmp/generated/ark_mimc_bn254_snarkjs && sui move test)
+(cd .tmp/generated/ark_mimc_bls12381_snarkjs && sui move test)
+(cd .tmp/generated/mul_circuit_bls12381_snarkjs && sui move test)
+(cd .tmp/generated/gnark_cubic_bn254_json && sui move test)
+(cd .tmp/generated/gnark_cubic_bls12381_json && sui move test)
+(cd .tmp/generated/gnark_cubic_bn254_bin && sui move test)
+(cd .tmp/generated/gnark_cubic_bls12381_bin && sui move test)
+(cd .tmp/generated/gnark_mimc_bn254_json && sui move test)
+(cd .tmp/generated/gnark_mimc_bls12381_json && sui move test)
+(cd .tmp/generated/gnark_mimc_bn254_bin && sui move test)
+(cd .tmp/generated/gnark_mimc_bls12381_bin && sui move test)
+(cd .tmp/generated/sp1_sui_fibonacci && sui move test)
+(cd .tmp/generated/sp1_sui_fibonacci_sp1_6 && sui move test)
+(cd .tmp/generated/sp1_sui_simple_sum && sui move test)
 ```
 
 ## 4. Generate VK-Only Packages
@@ -122,19 +122,19 @@ VK-only packages prove that the verifier can be generated from a verification ke
 For snarkjs JSON, omit `--proof`:
 
 ```sh
-cargo run -- --vk examples/ark-mimc/artifacts/bn254/verification_key.json --out examples/generated/ark_mimc_bn254_snarkjs_vk_only --force
+cargo run -- --vk examples/ark-mimc/artifacts/bn254/verification_key.json --out .tmp/generated/ark_mimc_bn254_snarkjs_vk_only --force
 
-cargo run -- --vk examples/ark-mimc/artifacts/bls12_381/verification_key.json --out examples/generated/ark_mimc_bls12381_snarkjs_vk_only --force
+cargo run -- --vk examples/ark-mimc/artifacts/bls12_381/verification_key.json --out .tmp/generated/ark_mimc_bls12381_snarkjs_vk_only --force
 
-cargo run -- --vk examples/MulCircuit/artifacts/bls12_381/verification_key.json --out examples/generated/mul_circuit_bls12381_snarkjs_vk_only --force
+cargo run -- --vk examples/MulCircuit/artifacts/bls12_381/verification_key.json --out .tmp/generated/mul_circuit_bls12381_snarkjs_vk_only --force
 
-cargo run -- --vk examples/gnark-native/cubic/artifacts/bn254/verification_key_gnark.json --out examples/generated/gnark_cubic_bn254_json_vk_only --force
+cargo run -- --vk examples/gnark-native/cubic/artifacts/bn254/verification_key_gnark.json --out .tmp/generated/gnark_cubic_bn254_json_vk_only --force
 
-cargo run -- --vk examples/gnark-native/cubic/artifacts/bls12381/verification_key.bin --out examples/generated/gnark_cubic_bls12381_bin_vk_only --force
+cargo run -- --vk examples/gnark-native/cubic/artifacts/bls12381/verification_key.bin --out .tmp/generated/gnark_cubic_bls12381_bin_vk_only --force
 
-cargo run -- --vk examples/gnark-native/mimc/artifacts/bn254/verification_key_gnark.json --out examples/generated/gnark_mimc_bn254_json_vk_only --force
+cargo run -- --vk examples/gnark-native/mimc/artifacts/bn254/verification_key_gnark.json --out .tmp/generated/gnark_mimc_bn254_json_vk_only --force
 
-cargo run -- --vk examples/gnark-native/mimc/artifacts/bls12381/verification_key.bin --out examples/generated/gnark_mimc_bls12381_bin_vk_only --force
+cargo run -- --vk examples/gnark-native/mimc/artifacts/bls12381/verification_key.bin --out .tmp/generated/gnark_mimc_bls12381_bin_vk_only --force
 ```
 
 For Arkworks VK-only packages, create temporary VK-only JSON files from the full bundles, then pass them through `--vk`:
@@ -150,9 +150,9 @@ jq -c '{ curve, verification_key: .vk }' \
   examples/ark-mimc/artifacts/bls12_381/groth16_artifacts.json \
   > target/tmp-vk-only/ark_mimc_bls12381_vk_only.json
 
-cargo run -- --vk target/tmp-vk-only/ark_mimc_bn254_vk_only.json --out examples/generated/ark_mimc_bn254_arkworks_vk_only --force
+cargo run -- --vk target/tmp-vk-only/ark_mimc_bn254_vk_only.json --out .tmp/generated/ark_mimc_bn254_arkworks_vk_only --force
 
-cargo run -- --vk target/tmp-vk-only/ark_mimc_bls12381_vk_only.json --out examples/generated/ark_mimc_bls12381_arkworks_vk_only --force
+cargo run -- --vk target/tmp-vk-only/ark_mimc_bls12381_vk_only.json --out .tmp/generated/ark_mimc_bls12381_arkworks_vk_only --force
 ```
 
 ## 5. Check VK-Only Packages
@@ -160,15 +160,15 @@ cargo run -- --vk target/tmp-vk-only/ark_mimc_bls12381_vk_only.json --out exampl
 Run build checks because VK-only packages do not have generated tests.
 
 ```sh
-(cd examples/generated/ark_mimc_bn254_snarkjs_vk_only && sui move build)
-(cd examples/generated/ark_mimc_bls12381_snarkjs_vk_only && sui move build)
-(cd examples/generated/mul_circuit_bls12381_snarkjs_vk_only && sui move build)
-(cd examples/generated/gnark_cubic_bn254_json_vk_only && sui move build)
-(cd examples/generated/gnark_cubic_bls12381_bin_vk_only && sui move build)
-(cd examples/generated/gnark_mimc_bn254_json_vk_only && sui move build)
-(cd examples/generated/gnark_mimc_bls12381_bin_vk_only && sui move build)
-(cd examples/generated/ark_mimc_bn254_arkworks_vk_only && sui move build)
-(cd examples/generated/ark_mimc_bls12381_arkworks_vk_only && sui move build)
+(cd .tmp/generated/ark_mimc_bn254_snarkjs_vk_only && sui move build)
+(cd .tmp/generated/ark_mimc_bls12381_snarkjs_vk_only && sui move build)
+(cd .tmp/generated/mul_circuit_bls12381_snarkjs_vk_only && sui move build)
+(cd .tmp/generated/gnark_cubic_bn254_json_vk_only && sui move build)
+(cd .tmp/generated/gnark_cubic_bls12381_bin_vk_only && sui move build)
+(cd .tmp/generated/gnark_mimc_bn254_json_vk_only && sui move build)
+(cd .tmp/generated/gnark_mimc_bls12381_bin_vk_only && sui move build)
+(cd .tmp/generated/ark_mimc_bn254_arkworks_vk_only && sui move build)
+(cd .tmp/generated/ark_mimc_bls12381_arkworks_vk_only && sui move build)
 ```
 
 ## Proof Data Helpers

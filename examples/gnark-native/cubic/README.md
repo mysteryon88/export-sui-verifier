@@ -20,13 +20,13 @@ Artifacts were generated with Gnark v0.15.0 for both BN254 and BLS12-381:
 Regenerate native Gnark artifacts from the repository root:
 
 ```sh
-go run ./examples/gnark-native/cubic
+GOWORK=off go -C examples/gnark-native run ./cubic
 ```
 
 Regenerate one curve only:
 
 ```sh
-go run ./examples/gnark-native/cubic -curve bn254
+GOWORK=off go -C examples/gnark-native run ./cubic -curve bn254
 ```
 
 Generate and test a Sui verifier from native Gnark JSON:
@@ -36,7 +36,7 @@ cargo run -- \
   --vk examples/gnark-native/cubic/artifacts/bn254/verification_key_gnark.json \
   --proof examples/gnark-native/cubic/artifacts/bn254/proof_gnark.json \
   --public examples/gnark-native/cubic/artifacts/bn254/public.json \
-  --out examples/generated/gnark_cubic_bn254_json \
+  --out .tmp/generated/gnark_cubic_bn254_json \
   --force \
   --run-sui-test
 ```
@@ -48,11 +48,11 @@ cargo run -- \
   --vk examples/gnark-native/cubic/artifacts/bls12381/verification_key.bin \
   --proof examples/gnark-native/cubic/artifacts/bls12381/proof.bin \
   --public examples/gnark-native/cubic/artifacts/bls12381/public.json \
-  --out examples/generated/gnark_cubic_bls12381_bin \
+  --out .tmp/generated/gnark_cubic_bls12381_bin \
   --force \
   --run-sui-test
 ```
 
 No `--format` or `--curve` flag is required. The loader autodetects native Gnark JSON from the `G1/G2` and `Ar/Bs/Krs` shape, and native Gnark binary by trying the supported Gnark Groth16 binary layouts for BN254 and BLS12-381.
 
-The parent module requires Go 1.26.0 or newer and selects the patched Go 1.26.11 toolchain. Its `golang.org/x/crypto` dependency is updated to 0.59.0; use a current vulnerability scanner, for example `go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 -test ./...` from the parent module.
+The parent module requires Go 1.26.0 or newer and selects the patched Go 1.26.11 toolchain. Its `golang.org/x/crypto` dependency is updated to 0.59.0; use a current vulnerability scanner, for example `GOWORK=off go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 -test ./...` from the parent module.

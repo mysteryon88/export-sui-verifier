@@ -41,7 +41,7 @@ To use the JWT example with this generator, regenerate that proof as an SP1 Grot
 export-sui-verifier \
   --vk examples/sp1-sui/fibonacci/artifacts/groth16_vk_v5.bin \
   --proof path/to/jwt_groth16_proof.bin \
-  --out examples/generated/sp1_sui_jwt_email_domain \
+  --out .tmp/generated/sp1_sui_jwt_email_domain \
   --force \
   --run-sui-test
 ```
