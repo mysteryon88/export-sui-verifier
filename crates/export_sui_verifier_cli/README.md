@@ -28,7 +28,7 @@ Common options:
 - `--module-name <name>`: defaults to `verifier`
 - `--mode library|entry|test`: defaults to `entry`
 - `--run-sui-test`: runs `sui move test` inside the generated package
-- `--skip-local-verify`: skips local Arkworks proof verification
+- `--skip-local-verify`: skips the CLI verification step after loading. Arkworks and Gnark JSON auto-detection may still verify a proof during loading
 - `--force`: overwrites the output directory
 
 `--proof` is optional. Supplying proof data enables local verification and generated Move tests. `--public` is optional when `proof.json` already contains `publicSignals`.
